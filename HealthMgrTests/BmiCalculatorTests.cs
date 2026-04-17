@@ -22,5 +22,35 @@ namespace HealthMgr.Tests
 
             Assert.AreEqual("24.22", result.ToString("00.00"));
         }
+
+        [TestMethod()]
+        public void Calculate_WithParameters_ReturnsExpectedValue()
+        {
+            HealthMgr.BmiCalculator bmi = new HealthMgr.BmiCalculator();
+
+            var result = bmi.Calculate(70, 170);
+
+            Assert.AreEqual("24.22", result.ToString("00.00"));
+        }
+
+        [TestMethod()]
+        public void Calculate_WithInvalidWeight_ThrowsArgumentOutOfRangeException()
+        {
+            HealthMgr.BmiCalculator bmi = new HealthMgr.BmiCalculator();
+
+            var ex = Assert.ThrowsException<ArgumentOutOfRangeException>(() => bmi.Calculate(0, 170));
+
+            Assert.AreEqual("weight", ex.ParamName);
+        }
+
+        [TestMethod()]
+        public void Calculate_WithInvalidHeight_ThrowsArgumentOutOfRangeException()
+        {
+            HealthMgr.BmiCalculator bmi = new HealthMgr.BmiCalculator();
+
+            var ex = Assert.ThrowsException<ArgumentOutOfRangeException>(() => bmi.Calculate(70, 0));
+
+            Assert.AreEqual("height", ex.ParamName);
+        }
     }
 }
